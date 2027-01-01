@@ -1,32 +1,63 @@
+
 # AI QA Engineering Platform
 
-**An evolving AI-powered Quality Engineering platform built with Playwright, JavaScript and intelligent automation.**
+**A JavaScript-based Quality Engineering framework combining Playwright UI automation, REST API testing, schema validation, cross-browser execution, and CI/CD integration.**
 
 [![Playwright](https://img.shields.io/badge/Playwright-Automation-2EAD33?logo=playwright)](https://playwright.dev/)
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-yellow?logo=javascript)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![Node.js](https://img.shields.io/badge/Node.js-Runtime-339933?logo=node.js)](https://nodejs.org/)
-[![Status](https://img.shields.io/badge/Project-In%20Development-orange)]()
+[![Node.js](https://img.shields.io/badge/Node.js-24-green?logo=node.js)](https://nodejs.org/)
+[![GitHub Actions](https://img.shields.io/badge/CI-GitHub%20Actions-blue?logo=githubactions)](https://github.com/features/actions)
+[![Zod](https://img.shields.io/badge/Validation-Zod-3E67B1)](https://zod.dev/)
 
 ## Overview
 
-AI QA Engineering Platform is a personal engineering project focused on building a modern, scalable test automation and intelligent quality engineering solution.
+This project is an evolving Quality Engineering platform designed to demonstrate modern software testing and automation practices.
 
-The project starts with a reusable Playwright automation framework and will progressively evolve into a platform capable of generating test scenarios, executing automated tests, analysing failures and producing actionable quality reports.
+It currently supports browser-based UI automation, REST API testing, reusable automation components, API response schema validation, cross-browser execution, and continuous integration using GitHub Actions.
 
-The long-term objective is to combine traditional test automation with AI-assisted quality engineering.
+The long-term objective is to evolve this framework into an AI-powered QA Engineering platform with intelligent test generation, failure analysis, and locator healing capabilities.
 
-## Current Features
+## Key Features
 
-- Playwright browser automation.
-- Page Object Model (POM).
-- Reusable test fixtures.
-- External JSON test data.
-- Login test scenarios.
-- Inventory test scenarios.
-- Chromium and WebKit browser execution.
-- HTML test reporting.
-- Allure reporting integration.
-- Screenshots, video and trace capture on test failures.
+### UI Automation
+- Playwright-based browser automation.
+- Page Object Model (POM) architecture.
+- Reusable page classes and test fixtures.
+- Login and authentication scenarios.
+- Inventory and product sorting validation.
+- Shopping cart operations.
+- End-to-end checkout workflows.
+- Positive and negative test scenarios.
+
+### API Automation
+- REST API testing using Playwright APIRequest.
+- Reusable API client implementation.
+- GET, POST, PUT and DELETE operations.
+- API response validation.
+- Zod-based schema validation.
+- Negative API testing.
+- HTTP status and content-type validation.
+- API response-time checks.
+
+### Cross-Browser Testing
+- Chromium execution.
+- WebKit execution.
+- Configurable parallel test execution.
+- Failure diagnostics.
+
+### CI/CD Integration
+- GitHub Actions workflow.
+- Automatic execution on pushes to main.
+- Pull request validation.
+- Manual workflow execution.
+- Automated test report artifact uploads.
+
+### Test Reporting
+- Playwright HTML reports.
+- Allure test results.
+- Screenshots on failure.
+- Video recording on failure.
+- Trace collection on failure.
 
 ## Technology Stack
 
@@ -34,182 +65,260 @@ The long-term objective is to combine traditional test automation with AI-assist
 |---|---|
 | JavaScript | Programming language |
 | Node.js | Runtime environment |
-| Playwright | Browser automation |
+| Playwright | UI and API automation |
 | Playwright Test | Test execution |
+| Zod | API schema validation |
 | Allure | Test reporting |
-| JSON | External test data |
-| Git & GitHub | Version control |
+| GitHub Actions | CI/CD |
+| Git | Version control |
+| VS Code | Development environment |
 
-## Current Test Coverage
-
-The existing framework contains:
-
-| Module | Scenarios |
-|---|---:|
-| Application launch | 1 |
-| Login | 3 |
-| Inventory | 4 |
-| **Total** | **8** |
-
-Latest baseline execution:
-
-- Total executions: 16
-- Passed: 16
-- Failed: 0
-- Browsers: Chromium and WebKit
-- Execution time: 5.3 seconds
-
-These results represent the initial baseline run.
-
-## Project Structure
+## Project Architecture
 
 ```text
 playwright-bdd-agents-lab/
+│
+├── .github/
+│   └── workflows/
+│       └── playwright.yml
+│
+├── api/
+│   └── ApiClient.js
 │
 ├── fixtures/
 │   └── testFixtures.js
 │
 ├── pages/
 │   ├── LoginPage.js
-│   └── InventoryPage.js
+│   ├── InventoryPage.js
+│   ├── CartPage.js
+│   └── CheckoutPage.js
+│
+├── schemas/
+│   └── postSchema.js
 │
 ├── test-data/
 │   └── users.json
 │
 ├── tests/
-│   ├── first-test.spec.js
-│   └── ui/
-│       ├── login.spec.js
-│       └── inventory.spec.js
+│   ├── ui/
+│   │   ├── login.spec.js
+│   │   ├── inventory.spec.js
+│   │   ├── cart.spec.js
+│   │   └── checkout.spec.js
+│   │
+│   ├── api/
+│   │   ├── api-basics.spec.js
+│   │   ├── api-client.spec.js
+│   │   ├── api-crud.spec.js
+│   │   ├── api-negative.spec.js
+│   │   └── api-schema.spec.js
+│   │
+│   └── first-test.spec.js
 │
-├── .gitignore
+├── playwright.config.js
 ├── package.json
 ├── package-lock.json
-└── playwright.config.js
+└── README.md
 ```
 
-## Getting Started
+## Test Coverage
+
+### UI Test Scenarios
+
+| Test IDs | Coverage |
+|---|---|
+| TC001–TC003 | Successful login, invalid login and locked-out user |
+| TC004–TC007 | Inventory, product sorting and cart operations |
+| TC008–TC010 | Cart validation, item removal and checkout navigation |
+| TC011–TC013 | Checkout validation and successful purchase |
+
+**Total UI scenarios: 14**, including the initial application launch test.
+
+### API Test Scenarios
+
+| Test IDs | Coverage |
+|---|---|
+| API001–API002 | GET requests |
+| API003–API005 | POST, PUT and DELETE operations |
+| API006 | Zod schema validation |
+| API007–API008 | Reusable API client |
+| API009–API011 | Negative and response validation |
+
+**Total API scenarios: 11**
+
+### Latest Recorded Local Test Execution
+
+| Metric | Result |
+|---|---:|
+| Total scenarios | 25 |
+| Browser projects | 2 |
+| Total executions | 50 |
+| Passed | 50 |
+| Failed | 0 |
+
+Browsers: Chromium and WebKit.
+
+*These figures represent the latest recorded local test run and are not a guarantee of future execution results.*
+
+## Installation and Setup
 
 ### Prerequisites
 
-- Node.js
-- npm
-- Git
+- Node.js 24 or compatible version.
+- npm.
+- Git.
+- Visual Studio Code.
 
-### Installation
-
-Clone the repository:
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/humayunrashid786/playwright-bdd-agents-lab.git
 ```
 
-Navigate to the project:
+### 2. Navigate to the project
 
 ```bash
 cd playwright-bdd-agents-lab
 ```
 
-Install dependencies:
+### 3. Install dependencies
 
 ```bash
-npm install
+npm ci
 ```
 
-Install Playwright browsers:
+### 4. Install Playwright browsers
 
 ```bash
-npx playwright install
+npx playwright install chromium webkit
 ```
 
-### Run Tests
+## Running Tests
 
-Execute all tests:
+### Execute all tests
 
 ```bash
-npx playwright test
+npm test
 ```
 
-Run Chromium only:
+### Execute UI tests
 
 ```bash
-npx playwright test --project=chromium
+npm run test:ui
 ```
 
-Run WebKit only:
+### Execute API tests
 
 ```bash
-npx playwright test --project=webkit
+npm run test:api
 ```
 
-Open the HTML report:
+### Execute Chromium tests
 
 ```bash
-npx playwright show-report reports/html
+npm run test:chromium
 ```
 
-## Development Roadmap
+### Execute WebKit tests
 
-### Phase 1 — Core Automation Framework
+```bash
+npm run test:webkit
+```
 
-- [x] Playwright configuration
-- [x] Page Object Model
-- [x] Reusable fixtures
-- [x] Login automation
-- [x] Inventory automation
-- [x] Multi-browser execution
-- [x] Allure integration
-- [x] GitHub repository setup
-- [ ] Cart automation
-- [ ] Checkout automation
-- [ ] API testing
+### Execute tests in headed mode
 
-### Phase 2 — Advanced Quality Engineering
+```bash
+npm run test:headed
+```
 
-- [ ] Improved framework architecture
-- [ ] API and UI integration testing
-- [ ] CI/CD integration with GitHub Actions
-- [ ] Advanced reporting
-- [ ] Test execution analytics
+### Debug tests
 
-### Phase 3 — AI-Powered QA Engineering
+```bash
+npm run test:debug
+```
 
-- [ ] AI test-case generation
-- [ ] Natural-language-to-test conversion
-- [ ] AI-assisted failure analysis
-- [ ] Screenshot and trace analysis
-- [ ] Intelligent test reporting
-- [ ] Human-reviewed AI-generated test execution
+### Open Playwright HTML report
 
-### Phase 4 — SaaS Platform
+```bash
+npm run report
+```
 
-- [ ] Web-based QA dashboard
-- [ ] Project management
-- [ ] Test execution management
-- [ ] User authentication
-- [ ] Multi-project support
-- [ ] Cloud-based test execution
+## CI/CD Pipeline
 
-*Roadmap items are planned capabilities, not currently implemented features.*
+This project uses GitHub Actions for continuous integration.
 
-## Project Vision
+Workflow location:
 
-The long-term vision is to build an AI-assisted Quality Engineering platform that helps software teams:
+`.github/workflows/playwright.yml`
 
-1. Reduce repetitive manual test design.
-2. Generate automation scenarios from requirements.
-3. Execute reliable browser and API tests.
-4. Understand failures faster.
-5. Improve software quality through intelligent reporting.
+The pipeline supports:
 
-## Author
+- Push events to the main branch.
+- Pull requests targeting main.
+- Manual execution through GitHub Actions.
 
-**Md Humayun Rashid**
+### CI Pipeline Execution Steps
 
-Software Quality Engineering | Test Automation | Playwright | AI Engineering
+1. Checkout source code.
+2. Configure Node.js 24.
+3. Install project dependencies.
+4. Install Chromium and WebKit browsers.
+5. Execute UI and API automation tests.
+6. Upload Playwright HTML and Allure test reports as artifacts.
 
-GitHub: [@humayunrashid786](https://github.com/humayunrashid786)
+[View GitHub Actions](https://github.com/humayunrashid786/playwright-bdd-agents-lab/actions)
+
+## Test Applications and API
+
+**UI application:** [SauceDemo](https://www.saucedemo.com/)
+
+**API testing service:** [JSONPlaceholder](https://jsonplaceholder.typicode.com/)
+
+Note: JSONPlaceholder is a demo REST API. Write operations are simulated and do not provide persistent database updates.
+
+## Roadmap
+
+The following capabilities are planned enhancements and are not yet implemented.
+
+### Phase 1 – Advanced Automation
+- Gherkin-based BDD implementation.
+- Advanced test data management.
+- Test tagging and execution strategies.
+- Enhanced API validation.
+
+### Phase 2 – AI-Powered Testing
+- AI-powered test case generation.
+- Natural-language-to-Playwright test generation.
+- AI failure analysis.
+- Intelligent locator healing suggestions.
+- Human-approved automated fixes.
+
+### Phase 3 – AI QA Engineering Platform
+- Web-based QA dashboard.
+- Test execution analytics.
+- AI test management capabilities.
+- Centralized reporting.
+- Scalable automation execution.
+
+## Project Objective
+
+The goal is to build a modern AI-powered Quality Engineering platform that brings together:
+
+- UI automation.
+- API automation.
+- Intelligent test generation.
+- AI-assisted debugging.
+- Automated failure diagnostics.
+- Quality engineering analytics.
+
+This project is being developed as an independent engineering portfolio and practical learning initiative.
+
+## Repository
+
+**GitHub:**  
+https://github.com/humayunrashid786/playwright-bdd-agents-lab
 
 ---
 
-*This project is actively under development as an independent engineering portfolio project.*
+**Built with JavaScript, Playwright and a focus on modern Quality Engineering.**

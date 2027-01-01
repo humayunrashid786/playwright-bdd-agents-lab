@@ -73,6 +73,10 @@ The long-term objective is to evolve this framework into an AI-powered QA Engine
 | Git | Version control |
 | VS Code | Development environment |
 
+## Architecture Diagram
+
+[View the complete architecture diagram](docs/architecture.md)
+
 ## Project Architecture
 
 ```text
